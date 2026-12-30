@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "mt5-evolution-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add evo_output/l
+          git add evo_output/
           git diff --cached --quiet || git commit -m "chore: daily v4.1 multi-tf evolution update"
           git push
