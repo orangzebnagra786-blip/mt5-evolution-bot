@@ -34,12 +34,12 @@ jobs:
           XFLUX_API_KEY: ${{ secrets.XFLUX_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.EVO_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.EVO_TELEGRAM_CHAT_ID }}
-        run: python mt5_evolution_bot.py
+        run: python mt5_evolution_bot_v42.py
 
       - name: Save memory, registry & winning .mq5 files
         run: |
           git config user.name "mt5-evolution-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add evo_output/lab_memory.json evo_output/experiment_registry.json evo_output/latest_report.txt evo_output/*.mq5
+          git add evo_output/l
           git diff --cached --quiet || git commit -m "chore: daily v4.1 multi-tf evolution update"
           git push
