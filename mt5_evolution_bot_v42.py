@@ -479,8 +479,8 @@ def stability_score(gene: dict, cache: dict, cost: float) -> float:
     return round(good / 2.0, 2)
 
 
-def random_gene(rng: random.Random, boosted: list, is_crypto: bool) -> dict:
-    fam = rng.choice(boosted) if (boosted and rng.random() < 0.35) else rng.choice(FAMILIES)
+def random_gene(rng: random.Random, boosted: list, is_crypto: bool, force_family: str = None) -> dict:
+    fam = force_family if force_family else (rng.choice(boosted) if (boosted and rng.random() < 0.35) else rng.choice(FAMILIES))
     sl_atr = round(rng.uniform(1.2, 3.0), 1)
     tp_atr = round(sl_atr * rng.uniform(1.4, 2.8), 1)
     tf = rng.random() < 0.55
@@ -682,8 +682,8 @@ def main():
                 "adx": calc_adx(df["high"].to_numpy(), df["low"].to_numpy(), df["close"].to_numpy(), 14),
                 "ema": {}, "rsi": {}, "donch": {}, "bb": {}, "macd": {}, "stoch": {},
             }
-            for _ in range(GENERATIONS_PER_RUN * POP_PER_GEN):
-                g = random_gene(rng, boosted, sym["is_crypto"])
+            gene_queue = [random_gene(rng, boosted, sym["is_crypto"], force_family=f) for f in FAMILIES for _ in range(10)]
+            for g in gene_queue:
                 gid = gene_id(sym["mt5"], tf_key, g)
                 if gid in seen:
                     continue
