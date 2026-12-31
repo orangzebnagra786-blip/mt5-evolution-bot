@@ -792,7 +792,13 @@ def main():
             win_msg.append(f"   Bot Guide: {FAMILY_INFO.get(w['family'], '')}")
         send_telegram("\n".join(win_msg), mq5_files)
     else:
-        print("0 winners passed — skipping Telegram alert (winners-only mode).")
+        daily_msg = (
+            f"📊 MT5 Lab Daily Update (v4.2)\n"
+            f"Tested: {run_tested} | Lifetime: {mem['total_tested']}\n"
+            f"News: {news['mood']}\n"
+            f"Winners: 0 passed strict gates (no weak .mq5 files sent)."
+        )
+        send_telegram(daily_msg, [])
 
 
 if __name__ == "__main__":
