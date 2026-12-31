@@ -1,8 +1,8 @@
 🧪 MT5 Evolution Lab v4.2 (Multi-TF + Internet Scout)
-Timeframes: M5, M15, H1, H4, D1 | Tested: 2240 | Lifetime trials: 4488
+Timeframes: M5, M15, H1, H4, D1 | Tested: 2231 | Lifetime trials: 6719
 Internet Scout hits: [('SESSION_BREAKOUT', 1)]
 News Radar: HIGH NEWS RISK (hack, war) | {'GOOGLE_MACRO': 6, 'FXSTREET': 0, 'COINTELEGRAPH': 6, 'DECRYPT': 6, 'OKX': 2}
-OKX: BTC-USDT $50,970 (+4.56%) | ETH-USDT $1,640 (+3.86%)
-Top failures: {'train_failed': 2478, 'insufficient_data_train': 1363, 'val_failed': 394, 'holdout_failed': 197, 'insufficient_data_holdout': 1, 'outlier_dependent': 9, 'insufficient_data_val': 25, 'dsr_fail': 21}
+OKX: BTC-USDT $51,058 (+4.24%) | ETH-USDT $1,647 (+3.82%)
+Top failures: {'train_failed': 3714, 'insufficient_data_train': 2025, 'val_failed': 600, 'holdout_failed': 295, 'insufficient_data_holdout': 1, 'outlier_dependent': 13, 'insufficient_data_val': 34, 'dsr_fail': 37}
 
 0 strategies passed ALL v4.2 strict gates (honest false-positive rejection — no weak files sent).
